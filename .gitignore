@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Models and the files stored next to them
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.sft
+*.gguf
+*.metadata
+*.preview.*
+
+# Temporary files
+*.tmp
+*.log
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
+desktop.ini

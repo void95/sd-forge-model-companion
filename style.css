@@ -1,0 +1,738 @@
+/* --- Model Card Base Model Badges --- */
+.models-info-base-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    z-index: 50;
+    pointer-events: none;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all 0.2s ease;
+}
+
+/* --- Direct Action Buttons Row --- */
+.models-info-actions-row {
+    position: absolute;
+    /* Offset scales with card size but is clamped so it never leaves a short card. */
+    bottom: clamp(28px, 30%, 72px);
+    left: 50%;
+    transform: translate(-50%, 0) scale(0.9); /* Center aligned and scaled down initially */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; /* wrap instead of overflowing a very narrow card */
+    gap: 0.4em;
+    padding: 0.3em 0.5em;
+    max-width: 94%; /* stay inside the card */
+    box-sizing: border-box;
+    background: rgba(15, 23, 42, 0.65) !important;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 80;
+    opacity: 0; /* hidden by default */
+    visibility: hidden;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.25s;
+}
+
+/* Show actions row with hover scale and lift micro-animation */
+.card:hover .models-info-actions-row {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -4px) scale(1);
+}
+
+/* --- Card Action Button Styling --- */
+.models-info-card-btn {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+    width: clamp(16px, 2.2em, 28px) !important;
+    height: clamp(16px, 2.2em, 28px) !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    font-size: clamp(9px, 1em, 13px) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease !important;
+}
+
+.models-info-card-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.25) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    transform: scale(1.1);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.2) !important;
+}
+
+.models-info-card-btn:disabled {
+    opacity: 0.3 !important;
+    cursor: not-allowed !important;
+}
+
+
+
+/* --- Model Title Container --- */
+.card.models-info-custom-card .actions {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important; /* Left align everything */
+    text-align: left !important;
+    padding: 8px 12px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    justify-content: flex-end !important;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 60%, transparent 100%) !important;
+}
+
+.card.models-info-custom-card .actions .name {
+    text-align: left !important;
+    width: 100% !important;
+    display: block !important;
+    font-weight: 700 !important;
+    font-size: 16px !important; /* Increased font size for model name */
+    white-space: nowrap !important; /* Force single line */
+    overflow: hidden !important; /* Hide overflow name content */
+    text-overflow: ellipsis !important; /* Concatenate with ellipsis (...) */
+    margin: 0 !important;
+}
+
+/* --- Bordered Version Box Badge --- */
+.models-info-version-badge {
+    display: inline-block; /* Shrink-wrap to version text width */
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 12px; /* Increased font size */
+    font-weight: 600;
+    padding: 3px 8px; /* Internal padding */
+    border-radius: 4px;
+    margin-top: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    box-sizing: border-box;
+    text-align: left !important;
+}
+
+/* --- Header Toolbar Container --- */
+.models-info-toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 12px;
+}
+
+/* --- Base Model Dropdown Select --- */
+.models-info-filter {
+    background: var(--input-background-fill, #1e293b) !important;
+    border: 1px solid var(--border-color-primary, #334155) !important;
+    color: var(--body-text-color, #f1f5f9) !important;
+    padding: 6px 28px 6px 12px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    outline: none !important;
+    height: 34px !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+    transition: border-color 0.15s ease !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1f5f9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 8px center !important;
+    background-size: 14px !important;
+}
+
+.models-info-filter:hover {
+    border-color: var(--border-color-hover, #475569) !important;
+}
+
+/* --- Header Scan Button --- */
+.models-info-scan-btn {
+    background: var(--button-secondary-background-fill, #1e293b) !important;
+    border: 1px solid var(--border-color-primary, #334155) !important;
+    color: var(--button-secondary-text-color, #f1f5f9) !important;
+    padding: 6px 16px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    height: 34px !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+    transition: all 0.15s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.models-info-scan-btn:hover {
+    background: var(--button-secondary-background-fill-hover, #334155) !important;
+    border-color: var(--border-color-hover, #475569) !important;
+}
+
+/* --- Inline Progress Indicator --- */
+.models-info-inline-progress {
+    display: inline-flex;
+    align-items: center;
+    background: var(--block-background-fill, #0f172a);
+    border: 1px solid var(--border-color-primary, #334155);
+    height: 20px;
+    width: 90px;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.models-info-inline-progress-fill {
+    background: linear-gradient(90deg, #38bdf8 0%, #2563eb 100%);
+    height: 100%;
+    width: 0%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 6px rgba(37, 99, 235, 0.5);
+}
+
+.models-info-inline-progress-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.8);
+    line-height: 18px;
+}
+
+/* --- Card size ---
+   Do NOT hard-set dimensions: the webui writes width/height as an inline style
+   on each .card from the "Card width/height for Extra Networks" settings, and a
+   stylesheet !important rule would override that slider. We only supply a
+   fallback for when those settings are 0 (auto), where the webui sets no size.
+   ':not([style*="width"])' means the fallback yields the moment the webui
+   provides an inline width, so the slider works normally. */
+.card.models-info-custom-card:not([style*="width"]) {
+    width: 280px;
+}
+.card.models-info-custom-card:not([style*="height"]) {
+    height: 420px;
+}
+
+/* Ensure the card preview image fits the new dimensions perfectly */
+.card.models-info-custom-card > img {
+    height: 100% !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+/* --- Premium Modal Overlay Backdrop --- */
+.models-info-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.6) !important;
+    backdrop-filter: blur(6px) !important;
+    -webkit-backdrop-filter: blur(6px) !important;
+    z-index: 99999 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+.models-info-modal-backdrop.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* --- Premium Modal Content Box --- */
+.models-info-modal {
+    background: var(--body-background-fill, #0b0f19) !important;
+    border: 1px solid var(--border-color-primary, #1e293b) !important;
+    border-radius: 12px !important;
+    width: 420px !important;
+    max-width: 90% !important;
+    padding: 24px !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+    transform: scale(0.9) !important;
+    transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    color: var(--body-text-color, #f1f5f9) !important;
+    box-sizing: border-box !important;
+}
+.models-info-modal-backdrop.show .models-info-modal {
+    transform: scale(1) !important;
+}
+
+/* --- Form Fields & Labels --- */
+.models-info-modal h3 {
+    margin-top: 0 !important;
+    margin-bottom: 20px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-bottom: 12px !important;
+    color: var(--body-text-color, #f1f5f9) !important;
+}
+.models-info-modal-group {
+    margin-bottom: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 6px !important;
+    text-align: left !important;
+}
+.models-info-modal-group label {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+.models-info-modal input[type="text"],
+.models-info-modal select {
+    background: var(--input-background-fill, #1e293b) !important;
+    border: 1px solid var(--border-color-primary, #334155) !important;
+    color: var(--body-text-color, #f1f5f9) !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    outline: none !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+.models-info-modal input[type="text"]:focus,
+.models-info-modal select:focus {
+    border-color: var(--primary-500, #3b82f6) !important;
+}
+
+/* --- Footer Action Buttons --- */
+.models-info-modal-actions {
+    display: flex !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    margin-top: 24px !important;
+}
+.models-info-modal-btn-save {
+    background: #2563eb !important;
+    color: #ffffff !important;
+    border: none !important;
+    padding: 8px 18px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    transition: background 0.15s ease !important;
+}
+.models-info-modal-btn-save:hover {
+    background: #1d4ed8 !important;
+}
+.models-info-modal-btn-cancel {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: var(--body-text-color, #f1f5f9) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    padding: 8px 18px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    cursor: pointer !important;
+    transition: all 0.15s ease !important;
+}
+.models-info-modal-btn-cancel:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* --- Update Check Button --- */
+.models-info-update-btn {
+    background: var(--button-secondary-background-fill, #1e293b) !important;
+    border: 1px solid #b45309 !important;
+    color: var(--button-secondary-text-color, #f1f5f9) !important;
+    padding: 6px 16px !important;
+    border-radius: 6px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    height: 34px !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+    transition: all 0.15s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.models-info-update-btn:hover {
+    background: #b45309 !important;
+    border-color: #d97706 !important;
+}
+
+/* Distinct accent for the update progress bar fill */
+.models-info-update-progress-fill {
+    background: linear-gradient(90deg, #d97706, #f59e0b) !important;
+}
+
+/* --- Update-available Card Badge (top-right) --- */
+.models-info-update-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(90deg, #b45309, #f59e0b);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    z-index: 51;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+}
+
+.models-info-update-badge:hover {
+    filter: brightness(1.1);
+}
+
+/* --- Edit dialog: checkbox under the URL field --- */
+.models-info-edit-checkbox {
+    display: flex !important;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    opacity: 0.85;
+    cursor: pointer;
+}
+.models-info-edit-checkbox input {
+    margin: 0;
+}
+
+/* --- Edit dialog: preview picker --- */
+.models-info-edit-preview-row {
+    display: flex;
+    gap: 12px;
+    align-items: stretch;
+    width: 100%;
+}
+.models-info-edit-thumb {
+    width: 96px;
+    height: 128px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    border: 1px dashed var(--border-color-primary, #334155);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    overflow: hidden;
+    cursor: pointer;
+    background: rgba(148, 163, 184, 0.08);
+}
+.models-info-edit-thumb.dragover {
+    border-color: #818cf8;
+    background: rgba(99, 102, 241, 0.2);
+}
+.models-info-edit-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.models-info-edit-preview-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-grow: 1;
+    min-width: 0;
+}
+.models-info-edit-preview-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.models-info-edit-choose {
+    margin: 0 !important;
+    align-self: flex-start;
+}
+.models-info-edit-preview-note {
+    font-size: 12px;
+    opacity: 0.7;
+    overflow-wrap: anywhere;
+}
+
+/* --- Info Modal (description & details) --- */
+.models-info-info-modal {
+    width: 640px !important;
+    max-width: 94% !important;
+    max-height: 85vh !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+.models-info-info-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+.models-info-info-fact {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(148, 163, 184, 0.15);
+}
+.models-info-info-section {
+    margin-bottom: 12px;
+    text-align: left;
+}
+.models-info-info-label {
+    font-size: 12px;
+    font-weight: 600;
+    opacity: 0.7;
+    margin-bottom: 6px;
+}
+.models-info-info-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.models-info-info-chip {
+    font-size: 12px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border-color-primary, #334155);
+    background: transparent;
+    color: inherit;
+}
+button.models-info-info-chip {
+    cursor: pointer;
+}
+button.models-info-info-chip:hover {
+    background: rgba(99, 102, 241, 0.25);
+}
+.models-info-info-description {
+    max-height: 45vh;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.5;
+    padding-right: 6px;
+    overflow-wrap: anywhere;
+}
+.models-info-info-description a {
+    color: #818cf8;
+    text-decoration: underline;
+}
+.models-info-info-description h1,
+.models-info-info-description h2,
+.models-info-info-description h3 {
+    font-size: 15px;
+    margin: 10px 0 6px;
+}
+.models-info-info-empty {
+    opacity: 0.6;
+    font-style: italic;
+}
+
+/* --- Update Results Modal --- */
+.models-info-update-results-modal {
+    width: 560px !important;
+    max-width: 92% !important;
+}
+
+.models-info-update-list {
+    margin: 8px 0 4px 0;
+    max-height: 60vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-right: 4px;
+}
+
+.models-info-update-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    border: 1px solid var(--border-color-primary, #1e293b);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.models-info-update-thumb {
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.models-info-update-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.models-info-update-thumb-empty {
+    font-size: 22px;
+    opacity: 0.5;
+}
+
+.models-info-update-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.models-info-update-title {
+    font-weight: 700;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--body-text-color, #f1f5f9);
+}
+
+.models-info-update-versions {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+}
+
+.models-info-version-old {
+    color: #94a3b8;
+    text-decoration: line-through;
+    opacity: 0.85;
+}
+
+.models-info-version-arrow {
+    color: #94a3b8;
+}
+
+.models-info-version-new {
+    color: #ffffff;
+    font-weight: 700;
+    background: linear-gradient(90deg, #b45309, #f59e0b);
+    padding: 1px 8px;
+    border-radius: 4px;
+}
+
+.models-info-update-link {
+    flex-shrink: 0;
+    text-decoration: none !important;
+    background: var(--button-secondary-background-fill, #1e293b);
+    border: 1px solid #b45309;
+    color: var(--button-secondary-text-color, #f1f5f9) !important;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.models-info-update-link:hover {
+    background: #b45309;
+    border-color: #d97706;
+}
+
+/* --- Update row actions (Open + Ignore) --- */
+.models-info-update-actions {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: stretch;
+}
+
+.models-info-update-actions .models-info-update-link {
+    text-align: center;
+}
+
+.models-info-update-ignore {
+    background: transparent;
+    border: 1px solid var(--border-color-primary, #334155);
+    color: #94a3b8;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+}
+
+.models-info-update-ignore:hover:not(:disabled) {
+    background: rgba(148, 163, 184, 0.12);
+    color: #cbd5e1;
+    border-color: #475569;
+}
+
+.models-info-update-ignore:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* --- Optionally hide the webui's built-in card buttons on enhanced cards ---
+   Toggled by the "Hide the webui's built-in card buttons" setting via a body
+   class set in models-info.js. Scoped to .models-info-custom-card so cards the
+   extension did not enhance keep their native buttons as a fallback. The
+   extension provides its own open / trigger / edit / rename / delete buttons. */
+body.models-info-hide-native-buttons .card.models-info-custom-card .button-row {
+    display: none !important;
+}
+
+/* --- Per-button visibility for the extension's own card buttons ---
+   Each button carries a modifier class (models-info-btn-open/-trigger/-edit/
+   -rename/-delete). models-info.js sets a body class per button from its
+   "Show the ... button" setting; these rules hide the matching button. */
+body.models-info-hide-btn-open    .models-info-card-btn.models-info-btn-open    { display: none !important; }
+body.models-info-hide-btn-trigger .models-info-card-btn.models-info-btn-trigger { display: none !important; }
+body.models-info-hide-btn-info    .models-info-card-btn.models-info-btn-info    { display: none !important; }
+body.models-info-hide-btn-edit    .models-info-card-btn.models-info-btn-edit    { display: none !important; }
+body.models-info-hide-btn-rename  .models-info-card-btn.models-info-btn-rename  { display: none !important; }
+body.models-info-hide-btn-delete  .models-info-card-btn.models-info-btn-delete  { display: none !important; }
+
+/* --- Buttons scale to the CARD's width (not just its text size) ---
+   The webui sizes cards via an inline width; making the card a container lets us
+   size the button module in cqw (1cqw = 1% of card width) so it always fits,
+   independent of the separate text-scale setting. Falls back to the em-based
+   sizes above on engines without container queries (pre-2023). Bounds keep
+   buttons tappable on tiny cards and from ballooning on huge ones. */
+.card.models-info-custom-card {
+    container-type: inline-size;
+    container-name: miCard;
+}
+
+@container miCard (min-width: 0px) {
+    .models-info-card-btn {
+        width: clamp(15px, 15cqw, 30px) !important;
+        height: clamp(15px, 15cqw, 30px) !important;
+        font-size: clamp(8px, 7cqw, 14px) !important;
+    }
+    .models-info-actions-row {
+        gap: clamp(2px, 2cqw, 7px);
+        padding: clamp(2px, 1.5cqw, 5px) clamp(3px, 2.5cqw, 8px);
+    }
+}
