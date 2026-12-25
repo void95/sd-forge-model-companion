@@ -20,7 +20,7 @@ endorsed by Squibeel, Civitai or the Forge Neo developers.
 - **Scan** finds your models on Civitai by file hash and saves the info and one preview image next to each model
 - Badges for base model and version, and a filter by base model
 - **Updates** looks for newer versions. Other formats (FP8, BF16, GGUF), editions (Base, Turbo) and versions for another
-  base model are not reported as updates
+  base model are not reported as updates, nor is a new checkpoint for the VAE that came with it
 - Buttons on each card: open the model page, add trigger words, show the description, edit, rename, delete
 - Your own preview image, or none at all; scans never replace an existing preview
 - Load info and preview from a Civitai link, for files that Civitai does not find by hash
@@ -106,6 +106,7 @@ Changes compared to Models Info 3.3.0:
 | 2026-11-22 | Update check ignores other base models and editions |
 | 2026-12-24 | Renamed to Model Companion, version 1.0.0; Arc en Ciel support, unused code and the original images removed |
 | 2026-12-24 | Fixed: the edit dialog could save a wrong base model if it was opened before the list had loaded |
+| 2026-12-25 | Update check ignores new versions of a checkpoint for a VAE that was only attached to it |
 
 ## Credits
 

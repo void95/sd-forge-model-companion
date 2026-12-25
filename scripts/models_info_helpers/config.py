@@ -1,6 +1,6 @@
 import os
 
-EXTENSION_VERSION = "1.0.0"
+EXTENSION_VERSION = "1.0.1"
 
 # Extension keys and defaults
 KEY_CIVITAI_API_KEY = "models_info_civitai_api_key"

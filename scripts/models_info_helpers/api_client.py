@@ -7,6 +7,7 @@ from enum import Enum
 from .config import (CIVITAI_BASE_URL, CIVITAI_FALLBACK_BASE_URL, CIVITAI_DOMAIN,
                      KEY_CIVITAI_API_KEY, KEY_BULK_HASH_LOOKUP)
 from .metadata import sanitize_base_model
+from .model_dirs import MODEL_TYPES, normalize_model_type
 
 logger = logging.getLogger("model-companion")
 
@@ -574,7 +575,9 @@ class ApiClient:
     async def get_latest_version(self, model_id, source: ServiceName,
                                  current_version_id=0,
                                  current_version_name: str = "",
-                                 current_base_model: str = "") -> Optional[LatestVersion]:
+                                 current_base_model: str = "",
+                                 sha256: str = "",
+                                 model_type: str = "") -> Optional[LatestVersion]:
         """
         Return the version the installed one should be updated to, or None if the
         model can't be found / has no usable versions.
@@ -584,6 +587,10 @@ class ApiClient:
         so ``pick_update_version`` ignores newer versions that only differ from
         the installed one in such format tokens. When nothing qualifies, the
         installed version itself is returned (= up to date).
+
+        The same goes for a file that is only bundled with another model
+        (``sha256`` / ``model_type`` identify it): a new version of a checkpoint
+        is no update for the VAE that was shipped with it.
 
         Civitai: GET /models/{id} -> modelVersions[] (only Public + Published).
         """
@@ -610,8 +617,14 @@ class ApiClient:
         if not versions:
             return None
 
-        chosen = pick_update_version(versions, _to_int(current_version_id),
-                                     current_version_name, current_base_model)
+        current_id = _to_int(current_version_id)
+        if self._is_bundled_file(data, current_id, sha256, model_type):
+            chosen = next((v for v in versions if v["id"] == current_id),
+                          {"id": current_id, "name": current_version_name,
+                           "published": "", "base": current_base_model})
+        else:
+            chosen = pick_update_version(versions, current_id,
+                                         current_version_name, current_base_model)
         vid = chosen["id"]
         link = f"https://{_civitai_link_domain()}/models/{model_id}?modelVersionId={vid}"
         return LatestVersion(
@@ -619,6 +632,22 @@ class ApiClient:
             published_at=chosen["published"], external_url=link,
             base_model=chosen.get("base", ""),
         )
+
+    def _is_bundled_file(self, model: dict, version_id: int, sha256: str,
+                         model_type: str) -> bool:
+        """Is this file only an extra of a model from another category (e.g. a
+        VAE attached to a checkpoint)?"""
+        category = MODEL_TYPES.get(normalize_model_type(model_type))
+        if not sha256 or not category or model.get("type") in category["civitai"]:
+            return False
+        for version in model.get("modelVersions") or []:
+            if not isinstance(version, dict) or _to_int(version.get("id")) != version_id:
+                continue
+            for entry in version.get("files") or []:
+                file_sha = str((entry.get("hashes") or {}).get("SHA256", "")).lower()
+                if file_sha == sha256.strip().lower():
+                    return entry.get("type") not in self._MAIN_FILE_TYPES
+        return False
 
 
 def _version_rank(version: dict) -> tuple:

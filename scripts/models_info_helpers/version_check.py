@@ -196,7 +196,9 @@ class UpdateChecker:
                         meta.get("model_id"), source,
                         current_version_id=current_vid,
                         current_version_name=meta.get("versionName", ""),
-                        current_base_model=meta.get("baseModel", ""))
+                        current_base_model=meta.get("baseModel", ""),
+                        sha256=str(meta.get("sha256") or ""),
+                        model_type=model_type)
             except Exception as e:
                 logger.error(f"Update check error for {filename}: {e}")
                 await bump(f"Error: {filename}")
